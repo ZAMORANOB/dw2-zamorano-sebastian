@@ -50,7 +50,7 @@ console.log(`Resultado: ${promedio(...notas) >= 51 ? 'Aprobado ✅' : 'Reprobado
 ```
 
 ## Captura
-![captura](captura-consola.png)
+![Captura de la consola con los resultados](https://raw.githubusercontent.com/ZAMORANOB/dw2-zamorano-sebastian/main/A01_Zamorano_Sebastian/captura-consola.png)
 
 ## Explicación (3 a 5 líneas)
 Mi código declara constantes y una variable `let` que se reasigna, desestructura los datos del estudiante y usa dos arrow functions para saludar y calcular el promedio.
