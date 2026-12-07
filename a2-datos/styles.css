@@ -1,0 +1,341 @@
+:root {
+  --bg: #070d18;
+  --panel: #0f1a2b;
+  --panel-2: #132238;
+  --line: #23344d;
+  --text: #e6edf7;
+  --muted: #8fa1ba;
+  --accent: #f5c542;
+  --green: #35d07f;
+  --red: #ff6b6b;
+  --blue: #5aa9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(90, 169, 255, 0.18), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgba(245, 197, 66, 0.12), transparent 55%),
+    var(--bg);
+  padding: 34px 22px 30px;
+}
+
+.app {
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 0.95;
+  letter-spacing: -1.5px;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill {
+  border: 1px solid rgba(53, 208, 127, 0.35);
+  background: rgba(53, 208, 127, 0.12);
+  color: var(--green);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill.ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+
+.pill.perdido {
+  border-color: rgba(255, 107, 107, 0.4);
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--red);
+}
+
+.pill.completado {
+  border-color: rgba(245, 197, 66, 0.45);
+  background: rgba(245, 197, 66, 0.12);
+  color: var(--accent);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px 18px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat strong {
+  font-size: 20px;
+}
+
+.stat strong.big {
+  font-size: 27px;
+  letter-spacing: -0.4px;
+}
+
+.hintline {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hearts {
+  display: flex;
+  gap: 4px;
+  font-size: 21px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.heart {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.heart.lost {
+  opacity: 0.22;
+  transform: scale(0.9);
+}
+
+.board {
+  background: linear-gradient(180deg, #101d31, #0d1727);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 26px 26px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.category {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  background: rgba(245, 197, 66, 0.08);
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.word {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 74px;
+  margin: 8px 0 10px;
+}
+
+.letter {
+  width: clamp(38px, 5.2vw, 54px);
+  height: 62px;
+  border-bottom: 3px solid #3b5374;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 31px;
+  font-weight: 700;
+  color: transparent;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.letter.revealed {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.letter.space {
+  width: 22px;
+  border-bottom-color: transparent;
+}
+
+.message {
+  min-height: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 20px;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.key {
+  appearance: none;
+  border: 1px solid #2a3c57;
+  background: linear-gradient(180deg, #1a2b44, #152238);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 11px 0;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.key:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: #20344f;
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.key.correct {
+  background: rgba(53, 208, 127, 0.16);
+  border-color: rgba(53, 208, 127, 0.55);
+  color: var(--green);
+}
+
+.key.wrong {
+  background: rgba(255, 107, 107, 0.14);
+  border-color: rgba(255, 107, 107, 0.5);
+  color: var(--red);
+}
+
+.key:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bottom b {
+  color: var(--text);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(53, 208, 127, 0.12);
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .badges {
+    justify-content: flex-start;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .keyboard {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .letter {
+    height: 52px;
+    font-size: 26px;
+  }
+}

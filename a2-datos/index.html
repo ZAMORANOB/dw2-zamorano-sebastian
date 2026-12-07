@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahorcado · Actividad 02</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Actividad 02 · Objetos, arrays y JSON</p>
+        <h1>Ahorcado<span>.</span></h1>
+      </div>
+      <div class="badges">
+        <span class="pill" id="estado">Partida en curso</span>
+        <span class="pill ghost" id="pendientes">0 pts en juego</span>
+      </div>
+    </header>
+
+    <section class="stats">
+      <article class="stat">
+        <span class="label">Vidas</span>
+        <div class="hearts" id="corazones"></div>
+        <strong id="vidas">6 / 6</strong>
+      </article>
+      <article class="stat">
+        <span class="label">Puntaje</span>
+        <strong class="big" id="puntaje">0 / 94</strong>
+        <span class="hintline">Puntos acumulados</span>
+      </article>
+      <article class="stat">
+        <span class="label">Palabras</span>
+        <strong class="big" id="completadas">0 / 10</strong>
+        <span class="hintline">Completadas</span>
+      </article>
+    </section>
+
+    <section class="board">
+      <div class="board-head">
+        <span class="category" id="categoria">Programación</span>
+        <span class="hint" id="pista">Pista: Lenguaje que da vida a la web</span>
+      </div>
+
+      <div class="word" id="palabra" aria-live="polite"></div>
+
+      <p class="message" id="mensaje">Elige una letra para empezar.</p>
+
+      <div class="keyboard" id="teclado"></div>
+    </section>
+
+    <footer class="bottom">
+      <span class="dot"></span>
+      Progreso guardado automáticamente en <b>localStorage</b>. Las vidas se reinician solo al borrar la caché del navegador.
+    </footer>
+  </main>
+</body>
+</html>
