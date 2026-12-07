@@ -4,16 +4,26 @@
 
 // Array de 10 objetos; cada palabra tiene 6 propiedades.
 const PALABRAS = [
-  { id: 1, palabra: 'JAVASCRIPT', categoria: 'Programación', pista: 'Lenguaje que da vida a la web', dificultad: 'Fácil', puntos: 10 },
-  { id: 2, palabra: 'HTML', categoria: 'Maquetación', pista: 'Estructura las páginas web', dificultad: 'Fácil', puntos: 8 },
-  { id: 3, palabra: 'CSS', categoria: 'Diseño', pista: 'Da color y estilo a la página', dificultad: 'Fácil', puntos: 8 },
-  { id: 4, palabra: 'NAVEGADOR', categoria: 'Web', pista: 'Programa para abrir páginas web', dificultad: 'Fácil', puntos: 10 },
-  { id: 5, palabra: 'SERVIDOR', categoria: 'Redes', pista: 'Entrega los archivos al navegador', dificultad: 'Media', puntos: 12 },
-  { id: 6, palabra: 'INTERNET', categoria: 'Redes', pista: 'Conecta computadoras en todo el mundo', dificultad: 'Fácil', puntos: 8 },
-  { id: 7, palabra: 'ALGORITMO', categoria: 'Programación', pista: 'Serie de pasos para resolver algo', dificultad: 'Media', puntos: 12 },
-  { id: 8, palabra: 'TECLADO', categoria: 'Hardware', pista: 'Sirve para escribir', dificultad: 'Fácil', puntos: 8 },
-  { id: 9, palabra: 'PANTALLA', categoria: 'Hardware', pista: 'Muestra la imagen del equipo', dificultad: 'Fácil', puntos: 8 },
-  { id: 10, palabra: 'CONTRASEÑA', categoria: 'Seguridad', pista: 'Protege el acceso a una cuenta', dificultad: 'Media', puntos: 10 },
+  { id: 1, palabra: 'JAVASCRIPT', categoria: 'Programación',
+    pista: 'Lenguaje que da vida a la web', dificultad: 'Fácil', puntos: 10 },
+  { id: 2, palabra: 'HTML', categoria: 'Maquetación',
+    pista: 'Estructura las páginas web', dificultad: 'Fácil', puntos: 8 },
+  { id: 3, palabra: 'CSS', categoria: 'Diseño',
+    pista: 'Da color y estilo a la página', dificultad: 'Fácil', puntos: 8 },
+  { id: 4, palabra: 'NAVEGADOR', categoria: 'Web',
+    pista: 'Programa para abrir páginas web', dificultad: 'Fácil', puntos: 10 },
+  { id: 5, palabra: 'SERVIDOR', categoria: 'Redes',
+    pista: 'Entrega los archivos al navegador', dificultad: 'Media', puntos: 12 },
+  { id: 6, palabra: 'INTERNET', categoria: 'Redes',
+    pista: 'Conecta computadoras en todo el mundo', dificultad: 'Fácil', puntos: 8 },
+  { id: 7, palabra: 'ALGORITMO', categoria: 'Programación',
+    pista: 'Serie de pasos para resolver algo', dificultad: 'Media', puntos: 12 },
+  { id: 8, palabra: 'TECLADO', categoria: 'Hardware',
+    pista: 'Sirve para escribir', dificultad: 'Fácil', puntos: 8 },
+  { id: 9, palabra: 'PANTALLA', categoria: 'Hardware',
+    pista: 'Muestra la imagen del equipo', dificultad: 'Fácil', puntos: 8 },
+  { id: 10, palabra: 'CONTRASEÑA', categoria: 'Seguridad',
+    pista: 'Protege el acceso a una cuenta', dificultad: 'Media', puntos: 10 },
 ];
 
 const STORAGE_KEY = 'dw2_a2_ahorcado_v1';
@@ -135,7 +145,8 @@ function render() {
   document.getElementById('mensaje').textContent = estado.mensaje;
   document.getElementById('vidas').textContent = `${estado.vidas} / ${VIDAS_INICIALES}`;
   document.getElementById('puntaje').textContent = `${estado.puntaje} / ${totalPuntos}`;
-  document.getElementById('completadas').textContent = `${estado.completadas.length} / ${PALABRAS.length}`;
+  document.getElementById('completadas').textContent =
+    `${estado.completadas.length} / ${PALABRAS.length}`;
   document.getElementById('pendientes').textContent = `${puntosPendientes} pts en juego`;
 
   // map: un corazón por cada vida disponible.
@@ -159,14 +170,19 @@ function render() {
     const acierto = usada && palabra.palabra.includes(letra);
     const clase = usada ? (acierto ? 'key correct' : 'key wrong') : 'key';
     const deshabilitada = usada || estado.estadoJuego !== 'jugando';
-    return `<button class="${clase}" data-letra="${letra}" ${deshabilitada ? 'disabled' : ''}>${letra}</button>`;
+    return `<button class="${clase}" data-letra="${letra}" ` +
+      `${deshabilitada ? 'disabled' : ''}>${letra}</button>`;
   }).join('');
 
   document.querySelectorAll('.key').forEach((boton) => {
     boton.addEventListener('click', () => jugarLetra(boton.dataset.letra));
   });
 
-  const etiquetas = { jugando: 'Partida en curso', perdido: 'Partida perdida', completado: '¡Juego completado!' };
+  const etiquetas = {
+    jugando: 'Partida en curso',
+    perdido: 'Partida perdida',
+    completado: '¡Juego completado!',
+  };
   const pill = document.getElementById('estado');
   pill.textContent = etiquetas[estado.estadoJuego] || 'Partida en curso';
   pill.className = `pill ${estado.estadoJuego}`;
