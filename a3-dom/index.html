@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glosario DOM · Actividad 03</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Actividad 03 · DOM, eventos y formularios</p>
+        <h1>Glosario<span>.</span></h1>
+      </div>
+      <div class="badges">
+        <span class="pill" id="contador">0 tarjetas</span>
+        <span class="pill ghost">Diseño Web II</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Buscador de tarjetas">
+      <label class="search" for="buscador">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input
+          type="search"
+          id="buscador"
+          name="buscador"
+          placeholder="Buscar por palabra, categoría o pista…"
+          autocomplete="off"
+        >
+      </label>
+      <p class="hint" id="resumen-busqueda">Mostrando las 10 tarjetas del array.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <div class="panel-head">
+        <h2 id="titulo-formulario">Agregar tarjeta</h2>
+        <span class="panel-tag">Formulario</span>
+      </div>
+
+      <form id="formulario" class="form" novalidate>
+        <div class="field">
+          <label for="palabra">Palabra</label>
+          <input type="text" id="palabra" name="palabra" placeholder="Ej. FRAMEWORK" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoría</label>
+          <input type="text" id="categoria" name="categoria" list="categorias" placeholder="Ej. Programación" autocomplete="off">
+          <datalist id="categorias">
+            <option value="Programación"></option>
+            <option value="Maquetación"></option>
+            <option value="Diseño"></option>
+            <option value="Web"></option>
+            <option value="Redes"></option>
+            <option value="Hardware"></option>
+            <option value="Seguridad"></option>
+          </datalist>
+        </div>
+
+        <div class="field wide">
+          <label for="pista">Pista</label>
+          <input type="text" id="pista" name="pista" placeholder="Ej. Herramienta que acelera el desarrollo" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="dificultad">Dificultad</label>
+          <select id="dificultad" name="dificultad">
+            <option value="">Selecciona…</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="puntos">Puntos</label>
+          <input type="number" id="puntos" name="puntos" min="1" max="100" placeholder="Ej. 10">
+        </div>
+
+        <div class="form-footer wide">
+          <p class="feedback" id="mensaje-formulario" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn">Agregar tarjeta</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="titulo-tarjetas">
+      <div class="results-head">
+        <h2 id="titulo-tarjetas">Tarjetas generadas desde el array</h2>
+        <span class="hint">Renderizadas con JavaScript</span>
+      </div>
+
+      <div class="grid" id="tarjetas" aria-live="polite"></div>
+
+      <p class="empty" id="sin-resultados" hidden></p>
+    </section>
+
+    <footer class="bottom">
+      <span class="dot" aria-hidden="true"></span>
+      Las tarjetas se crean con <b>createElement</b> y <b>textContent</b>; el buscador y el formulario responden a eventos sin recargar la página.
+    </footer>
+  </main>
+</body>
+</html>
