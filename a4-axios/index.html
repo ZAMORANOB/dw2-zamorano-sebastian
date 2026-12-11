@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios de la API · Actividad 04</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/axios.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Actividad 04 · Consumo de API con Axios</p>
+        <h1>Usuarios<span>.</span></h1>
+      </div>
+      <div class="badges">
+        <span class="pill" id="contador">0 usuarios</span>
+        <span class="pill ghost">JSONPlaceholder</span>
+      </div>
+    </header>
+
+    <section class="source" aria-label="Origen de los datos">
+      <span class="method">GET</span>
+      <code>https://jsonplaceholder.typicode.com/users</code>
+      <span class="source-tag">Axios + async/await</span>
+    </section>
+
+    <p class="status loading" id="estado" role="status" aria-live="polite">Cargando...</p>
+
+    <section class="results" aria-labelledby="titulo-usuarios">
+      <div class="results-head">
+        <h2 id="titulo-usuarios">Usuarios obtenidos de la API</h2>
+        <span class="hint">Nombre · Email · Ciudad</span>
+      </div>
+
+      <div class="grid" id="tarjetas"></div>
+
+      <button type="button" class="btn" id="reintentar" hidden>Reintentar petición</button>
+    </section>
+
+    <footer class="bottom">
+      <span class="dot" aria-hidden="true"></span>
+      Los datos llegan de forma asíncrona con <b>axios.get</b>; mientras tanto se muestra
+      <b>Cargando...</b> y cualquier fallo se informa con <b>try/catch</b>.
+    </footer>
+  </main>
+</body>
+</html>
